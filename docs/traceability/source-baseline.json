@@ -22,7 +22,7 @@
   "src/components/Navbar.tsx": "d9b5fcef4d332e45d0028b023caf1f09f08a7ec3603c8a00fd92c0e40f858ab5",
   "src/components/ParentPortal.tsx": "79739001bfc484a5e9f86a58924bba7d7c0d276a9061d222ae9e95458adb48c8",
   "src/components/PortalInvitations.tsx": "d070747b00152acb81436ab851110bf07fc67b9a7e886296112f5376c8a1f278",
-  "src/components/TeacherDashboard.tsx": "768e47b617486b925098a502667ae634df29c11132b1efd1d1676a6e56c46d97",
+  "src/components/TeacherDashboard.tsx": "ced6d7695d000e651195314cf1e110f040c1141d498b20430f6d9260386e4314",
   "src/portal.ts": "874dce7f269e59073b75d6ae47c7fb3b682686fa2ab214d8cb0eacb48c59cac7",
   "src/services/api.ts": "82bcc47676e19dd980508b37ac1e39337a505c1d0ed066aa6db9118e05b5ba8e",
   "src/services/google-auth.ts": "01667af44fce383f3763c8bb73497dafc690381592ddcf383d46aaafe90fe0d8",

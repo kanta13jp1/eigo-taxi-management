@@ -76794,6 +76794,231 @@
       ]
     },
     {
+      "id": "DOC-0676",
+      "path": "docs/progress/2026-11-30-admin-schedule-mobile-cards-delivery.md",
+      "state": "historical",
+      "sha256": "8f7389c10b818690ee85cc3905ab6fbf57b6b9233e90cac0bc1c70e0cf6302c7",
+      "items": [
+        {
+          "id": "DOC-0676-ITEM-00001",
+          "line": 1,
+          "contentSha256": "6fa61f80f5f67f9ccfbf9c5993ab0303c00f6a547b904b2d38a959f12cc93fd8",
+          "occurrence": 1,
+          "preview": "# 2026年11月30日 管理画面「送迎スケジュール一覧」スマホ縦表示対応 検証・配信報告"
+        },
+        {
+          "id": "DOC-0676-ITEM-00002",
+          "line": 3,
+          "contentSha256": "e8e7bb0f45165a8c50eb7b50595f6dc78d4f85feee54e69adbdc30531a8973c4",
+          "occurrence": 1,
+          "preview": "> **運用境界の維持**: 顧客確認 `CUST-01`〜`CUST-06` は `NOT_RUN`（0/6）、`thirdPartyPassed: 0`、`release: \"HOLD\"`（本番運用未開始）を維持しています。本検証は **公開フロントエンドのデモ経路** であ"
+        },
+        {
+          "id": "DOC-0676-ITEM-00003",
+          "line": 5,
+          "contentSha256": "c8ae41c0be693bcd6902b4cd36999cac9a33189b24e8e53cf1fa1dd6f5eb43b3",
+          "occurrence": 1,
+          "preview": "## 1. 背景と変更内容"
+        },
+        {
+          "id": "DOC-0676-ITEM-00004",
+          "line": 7,
+          "contentSha256": "93fab8fc9a822d200684ae7ea0a8ac01c6f4a118085965bad6df992f2f8f7384",
+          "occurrence": 1,
+          "preview": "- **きっかけ**: 2026-11-30、小林さんから「管理画面の送迎スケジュール一覧は携帯を横にしないと全項目が見えない。縦でも見えるようにできるか」とのご指摘。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00005",
+          "line": 8,
+          "contentSha256": "94ae4cf25fd4c662a37f56cb519cd29943896efa177ba0099f1f8816127365bd",
+          "occurrence": 1,
+          "preview": "- **変更**（[src/components/TeacherDashboard.tsx](../../src/components/TeacherDashboard.tsx)、PR [#16](https://github.com/kanta13jp1/eigo-taxi-m"
+        },
+        {
+          "id": "DOC-0676-ITEM-00006",
+          "line": 9,
+          "contentSha256": "f33c9945e61f0cfe0a6222fec0f60c46a769e7b7c887df66703e702ec559b78d",
+          "occurrence": 1,
+          "preview": "- 768px 未満（Tailwind `md` 未満）では、表の各行を1件ずつのカードとして表示する。1行目に日時・区分・状態、続けて生徒名、送迎場所と連絡メモ、予約者、予定中の予約のみ「完了」「取消」ボタン（スマホでは大きめ）を並べる。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00007",
+          "line": 10,
+          "contentSha256": "ffe7294e2a1d33b3f6feec0d3f6d3e4e826eac8c053a7446461c72d2f03e369c",
+          "occurrence": 1,
+          "preview": "- 768px 以上では従来どおりの7列の表（見出し行あり）を維持する。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00008",
+          "line": 11,
+          "contentSha256": "6569a1c49b6902104055ed69b7108c5639c22a55753f8ef57bdc86f398fc780a",
+          "occurrence": 1,
+          "preview": "- CSS の表示切替のみで、`table/tbody/tr/td` の DOM 構造は変えていない。既存テストの `tbody tr` セレクターはそのまま有効。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00009",
+          "line": 13,
+          "contentSha256": "542966f53b89529ba53a203534be64b50e6c0836e659ea3f450a9e985f4bf9d3",
+          "occurrence": 1,
+          "preview": "## 2. 事前検証"
+        },
+        {
+          "id": "DOC-0676-ITEM-00010",
+          "line": 15,
+          "contentSha256": "f52052846f702080d4e6410063648e78745f210355818276237d55638d0cb497",
+          "occurrence": 1,
+          "preview": "- `tsc --noEmit` PASS、`oxlint src/` 0 件、旧 Tailwind v4／アニメクラス 0 件、新規クラスの `dist/assets/index-*.css` 実ルール出力を確認。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00011",
+          "line": 16,
+          "contentSha256": "5863ecdcc100ac543f330bb5bf19a3fa8f0bad5c4d1195500505405fe96bad35",
+          "occurrence": 1,
+          "preview": "- `npm run test:traceability` **34/34 PASS**。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00012",
+          "line": 17,
+          "contentSha256": "3204519fc1929fa7bd687280d7327cf6ef423351aa214413dec9d54080c6789b",
+          "occurrence": 1,
+          "preview": "- Playwright ローカル回帰 4 スイート: `test_trace_ui.mjs` 6/6、`test_booking_modal_scroll.mjs` 2/2、`tests/reviewer-ui/run.mjs` 8/8、`run_local_acceptanc"
+        },
+        {
+          "id": "DOC-0676-ITEM-00013",
+          "line": 18,
+          "contentSha256": "c656c8d4d9a6bf6dfc6f20f38ebd57df11ec5b1ac16a80d20b675fbbca69926e",
+          "occurrence": 1,
+          "preview": "- 補足: テストが参照する `.manual-build-20261020/node_modules/playwright` が空だったため、gitignore 対象の同フォルダへ `playwright@1.56.1` を再導入した（ブラウザ本体はシステムの Chrome）。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00014",
+          "line": 20,
+          "contentSha256": "98f3cb111681aa21ed112243e1063a3ab6ec7e9f52cfb6871e7cc2768154beac",
+          "occurrence": 1,
+          "preview": "## 3. 検証サイト配備・公開 SHA-256 照合"
+        },
+        {
+          "id": "DOC-0676-ITEM-00015",
+          "line": 22,
+          "contentSha256": "eb2fa4fb61d8c6fb995bf140abd952e619ae29bcdc8aadb99069c60e94685364",
+          "occurrence": 1,
+          "preview": "- Firebase CLI の認証失効を検知したため配備を停止し、ユーザーによる `firebase login --reauth` 後に再開した。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00016",
+          "line": 23,
+          "contentSha256": "a68dad925ca4ebcb02c3cd67eb6c3b0a63fbfbde295285a01662c2fc1e47121c",
+          "occurrence": 1,
+          "preview": "- 配備先: `eigo-taxi-app` / Hosting `eigo-taxi-test`（`https://eigo-taxi-test.web.app/`）のみ。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00017",
+          "line": 24,
+          "contentSha256": "0b60754df4f87c6f4d538e8a53a077aafef815c59ebbb064bf04d62c91601970",
+          "occurrence": 1,
+          "preview": "- 反映版: releaseId `ad7fc6979e1e752f`、`builtAt` `2026-11-30T04:52:49.720Z`、`baseCommit` `23e9a60f354c32f8705733cf21554160a045143b`、`sourceDige"
+        },
+        {
+          "id": "DOC-0676-ITEM-00018",
+          "line": 25,
+          "contentSha256": "26e5138f7ab15bbe415d25ce5e04ca5af62aa90e0c4925b7e2f18334bca6057a",
+          "occurrence": 1,
+          "preview": "- `verify_mighty_release.cjs` PASS、`verify_mighty_release_snapshot.cjs` PASS（6/6 URL 一致、[照合結果](../acceptance/deployment-verification/public-"
+        },
+        {
+          "id": "DOC-0676-ITEM-00019",
+          "line": 27,
+          "contentSha256": "b466e0deb015c651bd5290c92310f1f1db8edd1586c37aeb98f6964429337354",
+          "occurrence": 1,
+          "preview": "## 4. 公開サイトの実ブラウザ監査・目視確認"
+        },
+        {
+          "id": "DOC-0676-ITEM-00020",
+          "line": 29,
+          "contentSha256": "69ce0549f0ec6ead7897484eaee01159bf9045d667a51e100ffe66f9e43f46d1",
+          "occurrence": 1,
+          "preview": "- 監査スクリプト [audit.mjs](../../outputs/daily-20261130/live-audit/audit.mjs)・[結果](../../outputs/daily-20261130/live-audit/results.json)。対象は公開サイト"
+        },
+        {
+          "id": "DOC-0676-ITEM-00021",
+          "line": 30,
+          "contentSha256": "9d5dbbd79441910fa47198ae7ddf1dc07e0ea829bbb0ffdc19a1ef9b2843f1da",
+          "occurrence": 1,
+          "preview": "- **375×667（スマホ縦）**: 表はカード表示（table=block、見出し行非表示）、横はみ出し 0 行、ページ幅 375px のまま、見出し階層 h1→h2 で飛び級なし、旧クラス 0 件。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00022",
+          "line": 31,
+          "contentSha256": "8e66355a65e3614890fda2ba7b5f3307d5a704452af33f24db1237e2f814393d",
+          "occurrence": 1,
+          "preview": "- **1280×900（PC）**: 従来どおりの表表示、見出し階層・旧クラスとも問題なし。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00023",
+          "line": 32,
+          "contentSha256": "148c3f096da1ad66516f9ca3400cda1ef7b99ed387707177304a4bd489d84bc4",
+          "occurrence": 1,
+          "preview": "- スクリーンショット [スマホ](../../outputs/daily-20261130/live-audit/admin-schedule-mobile.png)・[PC](../../outputs/daily-20261130/live-audit/admin-sche"
+        },
+        {
+          "id": "DOC-0676-ITEM-00024",
+          "line": 34,
+          "contentSha256": "e020e688842cac94249e1af5f0a40de14e092e9c6dba17e1971bcdc99f3145d4",
+          "occurrence": 1,
+          "preview": "## 5. 独立 AI レビュー"
+        },
+        {
+          "id": "DOC-0676-ITEM-00025",
+          "line": 36,
+          "contentSha256": "41ee9c3cb0213e375ea1b8a9aafaf6e23c09c07e51f15d3b3b99eab44cdc4a19",
+          "occurrence": 1,
+          "preview": "- 判定 **APPROVE**（ブロッカー 0 件）。詳細は [review-20261130/frontend-review.json](../traceability/reports/review-20261130/frontend-review.json)。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00026",
+          "line": 37,
+          "contentSha256": "c1531d2ecd39d87ac280941c1f3bb1bd68ec4f86f273899d9206c952749ec148",
+          "occurrence": 1,
+          "preview": "- 指摘（minor）: スマホ幅では表を block/flex 表示にしているため、一部のスクリーンリーダーで表としての読み上げ（列見出し）が失われる可能性がある。各セルの内容とボタンの aria-label で内容は伝わるため、今回は既知のトレードオフとして受け入れた。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00027",
+          "line": 38,
+          "contentSha256": "f35c95ce897be05e6a670a7e6217b8707eba72a5372cf3310590445654150989",
+          "occurrence": 1,
+          "preview": "- 指摘（nit）: スマホのボタン高さは 32px（WCAG 2.2 の 24px 基準は満たすが、44px の推奨には届かない）。今後の改善候補。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00028",
+          "line": 40,
+          "contentSha256": "f6b0ac7fe798744bbb16673d5315b8f3f7cfe5fd08893dd906f7986b8618b7c4",
+          "occurrence": 1,
+          "preview": "## 6. 残課題"
+        },
+        {
+          "id": "DOC-0676-ITEM-00029",
+          "line": 42,
+          "contentSha256": "9e6928e982b165595bca0dbe4f4314caeb67e3c74120d3c28e0a6756d3876a73",
+          "occurrence": 1,
+          "preview": "- iPhone／Android 実機での表示確認。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00030",
+          "line": 43,
+          "contentSha256": "b7101a2c752390801f528edd313aa33c6ff5e3134dc295062f9e0f15011d00f4",
+          "occurrence": 1,
+          "preview": "- 小林さんへの反映済みの連絡（送信はユーザーが行う）。"
+        },
+        {
+          "id": "DOC-0676-ITEM-00031",
+          "line": 44,
+          "contentSha256": "a628836bd8a84a11844c98085daca0d85203465d1d80df6a699955ddb100589b",
+          "occurrence": 1,
+          "preview": "- 上記 minor／nit の改善は必要に応じて別途対応する。"
+        }
+      ]
+    },
+    {
       "id": "DOC-0552",
       "path": "docs/progress/SHARED_TRACKER_UPDATE.md",
       "state": "historical",

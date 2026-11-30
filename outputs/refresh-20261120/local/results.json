@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "mode": "LOCAL_MOCK_UI_REHEARSAL",
-  "runStartedAt": "2026-11-28T02:43:38.400Z",
-  "finishedAt": "2026-11-28T02:44:06.093Z",
+  "runStartedAt": "2026-11-30T04:47:36.008Z",
+  "finishedAt": "2026-11-30T04:48:00.383Z",
   "nodeVersion": "24.22.1",
   "browserVersion": "158.0.8127.88",
   "timezone": "Asia/Tokyo",
-  "testDate": "2026-11-28",
+  "testDate": "2026-11-30",
   "sourceHashes": {
     "src/App.css": "6e25a776d3e8102da5bacb3cb99f4a5fc662a2e01e6143140671a556d28c3d5c",
     "src/App.tsx": "5230a0c2b5cb8b99b963263ecd0df6a0dd7323e7ae015790ad9f0f2507042083",
@@ -23,7 +23,7 @@
     "src/components/Navbar.tsx": "d9b5fcef4d332e45d0028b023caf1f09f08a7ec3603c8a00fd92c0e40f858ab5",
     "src/components/ParentPortal.tsx": "79739001bfc484a5e9f86a58924bba7d7c0d276a9061d222ae9e95458adb48c8",
     "src/components/PortalInvitations.tsx": "d070747b00152acb81436ab851110bf07fc67b9a7e886296112f5376c8a1f278",
-    "src/components/TeacherDashboard.tsx": "768e47b617486b925098a502667ae634df29c11132b1efd1d1676a6e56c46d97",
+    "src/components/TeacherDashboard.tsx": "ced6d7695d000e651195314cf1e110f040c1141d498b20430f6d9260386e4314",
     "src/components/TermsModal.tsx": "4316cdf48c240993c1c95765f952d5aab622360fbf996c4e24235a545a24ead1",
     "src/components/WebMcpBridge.tsx": "f9a505e558a3e12298429752c0cbe1ea3f11639b007404c51895459108098592",
     "src/deployment-config.ts": "5c30aad36376487fcf2fbb664f2574bdd430890191675ca9813b5fdea516b6f1",
@@ -43,9 +43,9 @@
     "scripts/fixtures/local-acceptance/index.html": "a0030c371776b189471b5e18df159b04706dba1659ab740055c2d1954b62eb0b"
   },
   "buildHashes": {
-    "assets/index-D5iUTDf8.js": "cfe7dc9c257c9f7c29d42631b92c24177426ae1b08d4b78ebdbf82729a26c833",
-    "assets/index-M521UVcn.css": "e2c969ac20eed0a6be60846c9f867fc90d3912b51da3dfbb47ad08ea7474aa42",
-    "index.html": "31fd8cb024e86c1856ec0e4d1f349efb638c07333f28028089b1354332baf522"
+    "assets/index-DnJaXRNF.css": "7e8c8d3d6a651794ba5bba39466595430b86761c75647a12224ccb7a363238af",
+    "assets/index-Dv8FOvZN.js": "92344bf053935d5cf26252dd51acc24df7881a5cd05afcda14518767e31e48e0",
+    "index.html": "26290b4c414e5f5aff4323dc5ad5dad8c65c43c1405c5efc764dbd38d9060622"
   },
   "changedSources": [],
   "externalRequests": [],
@@ -79,8 +79,8 @@
         "file": "LOCAL-UI-01.png",
         "sha256": "36a7f1adc8745c2770ac40760ea3fedb7535c7b9799887efbcb7ae79e3b05b59"
       },
-      "startedAt": "2026-11-28T02:43:41.131Z",
-      "finishedAt": "2026-11-28T02:43:41.921Z"
+      "startedAt": "2026-11-30T04:47:38.386Z",
+      "finishedAt": "2026-11-30T04:47:39.107Z"
     },
     {
       "id": "LOCAL-UI-02",
@@ -92,10 +92,10 @@
       "status": "PASS",
       "screenshot": {
         "file": "LOCAL-UI-02.png",
-        "sha256": "5cd5be330a6ec1c3aff00e33d4fa4c6cccc01118cd9ab88b8bdbf20b5ecc0414"
+        "sha256": "27dbf0e260b75c2b4ede375f7790e49527e08d4153f1cec4cea37d5ee1ea1cc7"
       },
-      "startedAt": "2026-11-28T02:43:41.921Z",
-      "finishedAt": "2026-11-28T02:43:43.102Z"
+      "startedAt": "2026-11-30T04:47:39.107Z",
+      "finishedAt": "2026-11-30T04:47:40.048Z"
     },
     {
       "id": "LOCAL-UI-03",
@@ -106,10 +106,10 @@
       "status": "PASS",
       "screenshot": {
         "file": "LOCAL-UI-03.png",
-        "sha256": "7a0bbbe4935b814cbe72adac15e323950782851740bd9be70fff7dd427166c68"
+        "sha256": "9c1fbdc9e39f7f324f182c75463fd02a0c0bc527f7454c0051ff744eb1364e5a"
       },
-      "startedAt": "2026-11-28T02:43:43.102Z",
-      "finishedAt": "2026-11-28T02:43:45.004Z"
+      "startedAt": "2026-11-30T04:47:40.048Z",
+      "finishedAt": "2026-11-30T04:47:41.687Z"
     },
     {
       "id": "LOCAL-UI-04",
@@ -120,10 +120,10 @@
       "status": "PASS",
       "screenshot": {
         "file": "LOCAL-UI-04.png",
-        "sha256": "78de4b08dd10872fecae568719d1e0773d72bec243320ba263748e16c4f43393"
+        "sha256": "55639fb12286e818feb33f35624d0557f4b0605ac874bbd64fffdaf71ef624e1"
       },
-      "startedAt": "2026-11-28T02:43:45.004Z",
-      "finishedAt": "2026-11-28T02:43:46.828Z"
+      "startedAt": "2026-11-30T04:47:41.687Z",
+      "finishedAt": "2026-11-30T04:47:43.347Z"
     },
     {
       "id": "LOCAL-UI-05",
@@ -134,10 +134,10 @@
       "status": "PASS",
       "screenshot": {
         "file": "LOCAL-UI-05.png",
-        "sha256": "dec940017880d4f2cc0906aa75f4ce7e20cb360a247c22cc2425d76bd1d5162c"
+        "sha256": "191bf80e2c66d8078732d356ae3c92066b07690b89815719e42067486fcb8c3a"
       },
-      "startedAt": "2026-11-28T02:43:46.829Z",
-      "finishedAt": "2026-11-28T02:43:48.729Z"
+      "startedAt": "2026-11-30T04:47:43.347Z",
+      "finishedAt": "2026-11-30T04:47:45.004Z"
     },
     {
       "id": "LOCAL-UI-06",
@@ -148,10 +148,10 @@
       "status": "PASS",
       "screenshot": {
         "file": "LOCAL-UI-06.png",
-        "sha256": "5744c76094fe205cfdf2787b564944ffd5f80aac9a087101815da86e191de910"
+        "sha256": "fad1cb76bb29f012d12ebaac3fa9a86bb6964ce328b3a1bfc8bc584cddc2a3dc"
       },
-      "startedAt": "2026-11-28T02:43:48.729Z",
-      "finishedAt": "2026-11-28T02:43:50.046Z"
+      "startedAt": "2026-11-30T04:47:45.004Z",
+      "finishedAt": "2026-11-30T04:47:46.055Z"
     },
     {
       "id": "LOCAL-UI-07",
@@ -163,10 +163,10 @@
       "status": "PASS",
       "screenshot": {
         "file": "LOCAL-UI-07.png",
-        "sha256": "792a2a0b381d06f841f03e7c6f66c9f05857d5abd1d21d59e7556cb6dbbb66b9"
+        "sha256": "acd3cd3c4e31c488d3be38ddf007baa668b15a4254d77605ae861209c78f8001"
       },
-      "startedAt": "2026-11-28T02:43:50.046Z",
-      "finishedAt": "2026-11-28T02:43:52.539Z"
+      "startedAt": "2026-11-30T04:47:46.055Z",
+      "finishedAt": "2026-11-30T04:47:48.276Z"
     },
     {
       "id": "LOCAL-UI-08",
@@ -178,10 +178,10 @@
       "status": "PASS",
       "screenshot": {
         "file": "LOCAL-UI-08.png",
-        "sha256": "09cec01dd954d3f328aa362562380ecc211fd141671802e03b4b4846517000f8"
+        "sha256": "689333796fc378422124e1c187fbe508cb8891c8c7e201f80c2942ec0349509b"
       },
-      "startedAt": "2026-11-28T02:43:52.539Z",
-      "finishedAt": "2026-11-28T02:43:54.317Z"
+      "startedAt": "2026-11-30T04:47:48.276Z",
+      "finishedAt": "2026-11-30T04:47:49.882Z"
     },
     {
       "id": "LOCAL-UI-09",
@@ -193,10 +193,10 @@
       "status": "PASS",
       "screenshot": {
         "file": "LOCAL-UI-09.png",
-        "sha256": "267a21b85a972c19de905e48d0ac3204094dcd6149dbf910eefab37c8d5837bd"
+        "sha256": "74f8ba24f68d4a6257b39a013ced26a5d5f7bdf49b5dad671fb748bb9937733a"
       },
-      "startedAt": "2026-11-28T02:43:54.317Z",
-      "finishedAt": "2026-11-28T02:43:56.360Z"
+      "startedAt": "2026-11-30T04:47:49.882Z",
+      "finishedAt": "2026-11-30T04:47:51.608Z"
     },
     {
       "id": "LOCAL-UI-10",
@@ -207,10 +207,10 @@
       "status": "PASS",
       "screenshot": {
         "file": "LOCAL-UI-10.png",
-        "sha256": "95b97fcc186ed76479236c6b7c1f21107cae07036952aad02921208b6da42d6b"
+        "sha256": "5c7ad183eef885314dcdddcc2bb86afea9c12c895a2d06684b97ee41a3e0c384"
       },
-      "startedAt": "2026-11-28T02:43:56.361Z",
-      "finishedAt": "2026-11-28T02:43:57.431Z"
+      "startedAt": "2026-11-30T04:47:51.608Z",
+      "finishedAt": "2026-11-30T04:47:52.463Z"
     },
     {
       "id": "LOCAL-UI-11",
@@ -222,10 +222,10 @@
       "status": "PASS",
       "screenshot": {
         "file": "LOCAL-UI-11.png",
-        "sha256": "5cd5be330a6ec1c3aff00e33d4fa4c6cccc01118cd9ab88b8bdbf20b5ecc0414"
+        "sha256": "27077d9f60163ca01ce1a5364528c65a4ae09a290120404b1e3e421821bb09d3"
       },
-      "startedAt": "2026-11-28T02:43:57.431Z",
-      "finishedAt": "2026-11-28T02:43:59.290Z"
+      "startedAt": "2026-11-30T04:47:52.463Z",
+      "finishedAt": "2026-11-30T04:47:54.119Z"
     },
     {
       "id": "LOCAL-UI-12",
@@ -237,10 +237,10 @@
       "status": "PASS",
       "screenshot": {
         "file": "LOCAL-UI-12.png",
-        "sha256": "76c0f7ce1b099d94df9b4daf0031667a060286fddf29db6985d71980b61b577b"
+        "sha256": "973bae1e5821596d7ee6109925033f186c5c050768da009f2fd0e6c90263fd8b"
       },
-      "startedAt": "2026-11-28T02:43:59.290Z",
-      "finishedAt": "2026-11-28T02:44:00.526Z"
+      "startedAt": "2026-11-30T04:47:54.119Z",
+      "finishedAt": "2026-11-30T04:47:55.088Z"
     },
     {
       "id": "LOCAL-UI-13",
@@ -254,8 +254,8 @@
         "file": "LOCAL-UI-13.png",
         "sha256": "36a7f1adc8745c2770ac40760ea3fedb7535c7b9799887efbcb7ae79e3b05b59"
       },
-      "startedAt": "2026-11-28T02:44:00.526Z",
-      "finishedAt": "2026-11-28T02:44:02.103Z"
+      "startedAt": "2026-11-30T04:47:55.089Z",
+      "finishedAt": "2026-11-30T04:47:56.500Z"
     },
     {
       "id": "LOCAL-UI-14",
@@ -266,10 +266,10 @@
       "status": "PASS",
       "screenshot": {
         "file": "LOCAL-UI-14.png",
-        "sha256": "f838f6e6f13224550e9ba3b39f37648c92062de02498e85da1913d463c1e5130"
+        "sha256": "a54cf229ec682a4e2a53aa0d49d66fa8ded5bed193bbfc6e2e95ee8161c4869f"
       },
-      "startedAt": "2026-11-28T02:44:02.103Z",
-      "finishedAt": "2026-11-28T02:44:05.921Z"
+      "startedAt": "2026-11-30T04:47:56.500Z",
+      "finishedAt": "2026-11-30T04:48:00.111Z"
     }
   ],
   "thirdPartyPassed": 0,

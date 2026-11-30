@@ -1,0 +1,109 @@
+{
+  "date": "2026-11-30",
+  "completedAt": "2026-11-30T14:00:00+09:00",
+  "round": "Admin schedule list portrait card layout (PR #16, customer feedback from 小林さん 2026-11-30)",
+  "reviewer": "Independent general-purpose subagent (Claude Code, read-only) + live public deployment & visual browser verification",
+  "verdict": "APPROVE",
+  "scope": [
+    "src/components/TeacherDashboard.tsx"
+  ],
+  "commits": {
+    "change": "d09b56c",
+    "merge": "23e9a60f354c32f8705733cf21554160a045143b",
+    "pullRequest": "https://github.com/kanta13jp1/eigo-taxi-management/pull/16"
+  },
+  "sourceHashes": {
+    "src/components/TeacherDashboard.tsx": "ced6d7695d000e651195314cf1e110f040c1141d498b20430f6d9260386e4314"
+  },
+  "deployment": {
+    "environment": "mighty-test",
+    "projectId": "eigo-taxi-app",
+    "siteId": "eigo-taxi-test",
+    "url": "https://eigo-taxi-test.web.app",
+    "releaseId": "ad7fc6979e1e752f",
+    "builtAt": "2026-11-30T04:52:49.720Z",
+    "baseCommit": "23e9a60f354c32f8705733cf21554160a045143b",
+    "sourceDigest": "ad7fc6979e1e752fdbfef605fa7363d6189b81e6180dba1a83a3e99628633470",
+    "publicVerificationSnapshot": "docs/acceptance/deployment-verification/public-2026-11-30T04-54-26-665Z.json",
+    "publicVerificationSha256": "44e88aa4bd8f7836537b2a7651d299c1d2c6821262ce4e0779f745f2b2258118",
+    "publicUrlsMatched": "6/6",
+    "verifyMightyRelease": "PASS",
+    "verifyMightyReleaseSnapshot": "PASS"
+  },
+  "preDeployChecks": {
+    "tscNoEmit": "PASS (exit 0)",
+    "oxlintSrc": "0 warnings / 0 errors",
+    "deadTailwindV4OrAnimateClassesInSrc": 0,
+    "builtCssRulesConfirmed": [".md\\:table{", ".md\\:table-header-group{", ".md\\:table-row-group{", ".md\\:table-row{", ".md\\:table-cell{", ".order-1{ .. .order-7{", ".basis-full{", ".md\\:p-0{", ".md\\:py-3{", ".md\\:px-4{", ".md\\:pt-3{", ".md\\:justify-end{", ".md\\:px-2\\.5{", ".md\\:py-1{", ".md\\:overflow-x-auto{", ".md\\:max-w-xs{", ".md\\:whitespace-nowrap{", ".md\\:text-right{", ".md\\:text-xs{", ".gap-y-1\\.5{", ".px-5{"],
+    "traceabilityNegativeTests": "34/34 PASS",
+    "playwrightRegression": {
+      "test_trace_ui.mjs": "6/6 PASS",
+      "test_booking_modal_scroll.mjs": "2/2 PASS",
+      "tests/reviewer-ui/run.mjs": "8/8 PASS",
+      "run_local_acceptance.mjs": "14/14 PASS",
+      "total": "30/30 PASS"
+    },
+    "playwrightModule": "playwright@1.56.1 reinstalled into gitignored .manual-build-20261020 (folder was empty); system Chrome via EIGO_CHROMIUM_EXECUTABLE"
+  },
+  "liveAudit": {
+    "script": "outputs/daily-20261130/live-audit/audit.mjs",
+    "scriptSha256": "8b60e67755f75ea4f1e27c51f51930bf4edb63dfb5ed81ae8af54f4492141678",
+    "results": "outputs/daily-20261130/live-audit/results.json",
+    "resultsSha256": "af31b6beb46dca99a9d91157a08567a10afd016f1d0f235f012f95e6656b618e",
+    "target": "https://eigo-taxi-test.web.app/#/admin (管理者デモ, 架空データ)",
+    "mobile375x667": "PASS: table display=block, thead display=none, rows flex, 0 rows overflowing, document scrollWidth=375, heading levels [1,2] no skips, 0 dead-class elements",
+    "desktop1280x900": "PASS: table display=table, rows table-row, document scrollWidth=1280, heading levels [1,2] no skips, 0 dead-class elements",
+    "screenshots": {
+      "outputs/daily-20261130/live-audit/admin-schedule-mobile.png": "45ec9eca939f504148cc0296e00889426ddcc4b880de8f5dd3b438fdd64fa191",
+      "outputs/daily-20261130/live-audit/admin-schedule-desktop.png": "d88d5c53095f30463faaa30808ecc2939c64abb13a15530b6a672f1bf4c35b06"
+    },
+    "visualInspection": "Both PNGs opened and inspected. Mobile: each ride is a card (date + type + status, student, location + note, reserved-by, 完了/取消 for scheduled rides), no horizontal scroll. Desktop: original 7-column table with headers unchanged. The first mobile capture was full-page and drew the sticky Navbar over the list; it was retaken viewport-only per reviewer nit."
+  },
+  "independentAudit": {
+    "verdict": "APPROVE",
+    "findings": [
+      {
+        "severity": "minor",
+        "location": "src/components/TeacherDashboard.tsx:552-567",
+        "description": "Below md the table/tbody/tr/td become display:block/flex and thead is hidden, so some screen readers (WebKit/VoiceOver, older Chromium) may stop exposing table semantics and column headers on phones. Accepted for now: cell contents are self-describing and 完了/取消 aria-labels carry student, date and type. Possible follow-up: explicit role=table/row/cell or visually-hidden per-cell labels below md.",
+        "disposition": "accepted-known-tradeoff"
+      },
+      {
+        "severity": "nit",
+        "location": "src/components/TeacherDashboard.tsx:629,639",
+        "description": "Mobile buttons are 32px tall: meets WCAG 2.2 SC 2.5.8 (24px) but not the 44px AAA target guideline (SC 2.5.5).",
+        "disposition": "deferred"
+      },
+      {
+        "severity": "nit",
+        "location": "outputs/daily-20261130/live-audit/admin-schedule-mobile.png",
+        "description": "Full-page capture drew the sticky Navbar over the list (capture artifact).",
+        "disposition": "fixed: screenshot retaken viewport-only"
+      }
+    ],
+    "verifiedAreas": [
+      "All new classes emitted in the Tailwind v3.4.19 build CSS; no v4/animate classes.",
+      "Heading hierarchy untouched; aria-label / aria-busy on 完了・取消 unchanged; table keeps aria-label.",
+      "DOM structure unchanged so `tbody tr` selectors in scripts/run_hosted_acceptance.cjs still match.",
+      "Empty-state colSpan row full width on mobile and restored to colSpan=7 at md+.",
+      "Completed/cancelled rows hide the empty ops cell on mobile and keep column alignment at md+.",
+      "Long names/addresses wrap on mobile; md:whitespace-nowrap / md:max-w-xs restore desktop behaviour.",
+      "No md+ layout regression (order-* and md:p-0 inert in table layout)."
+    ]
+  },
+  "limitations": [
+    "Verified on the public demo route (架空データ) only; no real Google OAuth login, GAS, spreadsheet or calendar writes were exercised.",
+    "Mobile check used Chromium device emulation at 375x667; a physical iPhone/Android check has not been done.",
+    "CUST-01..CUST-06 remain NOT_RUN; thirdPartyPassed: 0; release: HOLD. Production operation has not started."
+  ],
+  "customerAcceptance": {
+    "CUST-01": "NOT_RUN",
+    "CUST-02": "NOT_RUN",
+    "CUST-03": "NOT_RUN",
+    "CUST-04": "NOT_RUN",
+    "CUST-05": "NOT_RUN",
+    "CUST-06": "NOT_RUN",
+    "thirdPartyPassed": 0,
+    "release": "HOLD"
+  }
+}

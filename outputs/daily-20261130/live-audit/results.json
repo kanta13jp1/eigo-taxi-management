@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-11-30T04:57:37.515Z",
+  "url": "https://eigo-taxi-test.web.app/#/admin (admin demo)",
+  "results": [
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 375,
+        "height": 667
+      },
+      "docScrollWidth": 375,
+      "innerWidth": 375,
+      "tableDisplay": "block",
+      "theadDisplay": "none",
+      "rowDisplay": "flex",
+      "rowsOverflowing": 0,
+      "rowCount": 3,
+      "firstButtonHeight": 32,
+      "deadClassElements": 0,
+      "headingLevels": [
+        1,
+        2
+      ],
+      "headingSkips": 0,
+      "screenshot": "outputs/daily-20261130/live-audit/admin-schedule-mobile.png",
+      "pass": true
+    },
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900
+      },
+      "docScrollWidth": 1280,
+      "innerWidth": 1280,
+      "tableDisplay": "table",
+      "theadDisplay": "table-header-group",
+      "rowDisplay": "table-row",
+      "rowsOverflowing": 0,
+      "rowCount": 3,
+      "firstButtonHeight": 24,
+      "deadClassElements": 0,
+      "headingLevels": [
+        1,
+        2
+      ],
+      "headingSkips": 0,
+      "screenshot": "outputs/daily-20261130/live-audit/admin-schedule-desktop.png",
+      "pass": true
+    }
+  ],
+  "pass": true
+}
