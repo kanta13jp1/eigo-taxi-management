@@ -547,9 +547,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           </div>
 
           <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-            <div className="overflow-x-auto">
-              <table aria-label="全送迎スケジュール一覧" className="w-full text-left text-xs">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
+            {/* スマホ縦（md未満）は各行をカード表示にして横スクロールなしで全項目を読めるようにする */}
+            <div className="md:overflow-x-auto">
+              <table aria-label="全送迎スケジュール一覧" className="block md:table w-full text-left text-xs">
+                <thead className="hidden md:table-header-group bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
                   <tr>
                     <th scope="col" className="py-3 px-4">日時</th>
                     <th scope="col" className="py-3 px-4">生徒名</th>
@@ -560,10 +561,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     <th scope="col" className="py-3 px-4 text-right">操作</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="block md:table-row-group divide-y divide-slate-100">
                   {filteredRides.length === 0 ? (
-                    <tr>
-                      <td colSpan={7} className="py-8 text-center text-slate-600">
+                    <tr className="block md:table-row">
+                      <td colSpan={7} className="block md:table-cell py-8 text-center text-slate-600">
                         該当する送迎データはありません
                       </td>
                     </tr>
@@ -571,19 +572,19 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                     filteredRides.map((ride) => {
                       const typeInfo = getRideTypeLabel(ride.rideType);
                       return (
-                        <tr key={ride.id} className="hover:bg-slate-50/80 transition-colors">
-                          <td className="py-3 px-4 font-semibold text-slate-800 whitespace-nowrap">
+                        <tr key={ride.id} className="flex flex-wrap items-center gap-x-2 gap-y-1.5 px-4 py-3 md:table-row md:p-0 hover:bg-slate-50/80 transition-colors">
+                          <td className="order-1 md:py-3 md:px-4 text-sm md:text-xs font-semibold text-slate-800 whitespace-nowrap">
                             {ride.rideDate} {ride.rideTime}
                           </td>
-                          <td className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">
+                          <td className="order-4 basis-full md:py-3 md:px-4 text-sm md:text-xs font-bold text-slate-900 [overflow-wrap:anywhere] md:whitespace-nowrap">
                             {ride.studentName}
                           </td>
-                          <td className="py-3 px-4 whitespace-nowrap">
+                          <td className="order-2 md:py-3 md:px-4 whitespace-nowrap">
                             <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${typeInfo.color}`}>
                               {typeInfo.text}
                             </span>
                           </td>
-                          <td className="py-3 px-4 text-slate-600 max-w-xs">
+                          <td className="order-5 basis-full md:py-3 md:px-4 text-slate-600 md:max-w-xs">
                             <div className="[overflow-wrap:anywhere]">{ride.pickupLocation}</div>
                             {ride.note && (
                               <div className="mt-0.5 text-[11px] text-slate-600 [overflow-wrap:anywhere]">
@@ -591,10 +592,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               </div>
                             )}
                           </td>
-                          <td className="py-3 px-4 text-slate-500 whitespace-nowrap">
+                          <td className="order-6 basis-full md:py-3 md:px-4 text-slate-500 whitespace-nowrap">
                             {ride.reservedBy === 'parent' ? '保護者予約' : '先生登録'}
                           </td>
-                          <td className="py-3 px-4 whitespace-nowrap">
+                          <td className="order-3 md:py-3 md:px-4 whitespace-nowrap">
                             {ride.status === 'scheduled' && (
                               <span className="text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full font-bold text-[11px]">
                                 予定中
@@ -616,16 +617,16 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                               </span>
                             )}
                           </td>
-                          <td className="py-3 px-4 text-right whitespace-nowrap">
+                          <td className={`order-7 md:py-3 md:px-4 md:text-right whitespace-nowrap ${ride.status === 'scheduled' ? 'basis-full pt-1 md:pt-3' : 'hidden md:table-cell'}`}>
                             {ride.status === 'scheduled' && (
-                              <div className="flex items-center justify-end gap-1.5">
+                              <div className="flex items-center justify-start md:justify-end gap-1.5">
                                 <button
                                   type="button"
                                   onClick={() => completeRide(ride)}
                                   disabled={pendingRideIds.has(ride.id) || cancelPending}
                                   aria-busy={pendingRideIds.has(ride.id)}
                                   aria-label={completionLabel(ride)}
-                                  className="text-xs bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-1 px-2.5 rounded-lg disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                  className="text-xs bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 px-5 md:py-1 md:px-2.5 rounded-lg disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                                 >
                                   {pendingRideIds.has(ride.id) ? '完了処理中' : '完了'}
                                 </button>
@@ -635,7 +636,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                   disabled={pendingRideIds.has(ride.id) || cancelPending}
                                   aria-busy={cancelPending && cancelRideId === ride.id}
                                   aria-label={`${ride.studentName || ''} ${ride.rideDate} ${ride.rideTime} ${typeInfo.text} の予約を取消`}
-                                  className="text-xs text-rose-700 hover:bg-rose-50 py-1 px-2 rounded-lg font-bold transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+                                  className="text-xs text-rose-700 hover:bg-rose-50 py-2 px-3 md:py-1 md:px-2 rounded-lg font-bold transition-colors disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                                 >
                                   取消
                                 </button>
