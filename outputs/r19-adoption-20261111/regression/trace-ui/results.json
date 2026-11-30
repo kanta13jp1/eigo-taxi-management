@@ -3,7 +3,7 @@
     "scripts/test_trace_ui.mjs": "aa49104f1cc9ca3fdd0031c5dbfe20d5e7ccaf6150c47bd28b29d2b1d4223448",
     "scripts/fixtures/trace-ui/harness.tsx": "90bef1928e68fb736a4cf43150bb11153ba980414b5016b318f9ca494a24e136",
     "src/components/ParentPortal.tsx": "79739001bfc484a5e9f86a58924bba7d7c0d276a9061d222ae9e95458adb48c8",
-    "src/components/TeacherDashboard.tsx": "768e47b617486b925098a502667ae634df29c11132b1efd1d1676a6e56c46d97",
+    "src/components/TeacherDashboard.tsx": "ced6d7695d000e651195314cf1e110f040c1141d498b20430f6d9260386e4314",
     "src/components/AddRideModal.tsx": "d36e690b3edd4b05a89ede9a58abb6b04c50165072659b28697484fdced3ebfa",
     "src/services/api.ts": "82bcc47676e19dd980508b37ac1e39337a505c1d0ed066aa6db9118e05b5ba8e",
     "src/services/google-auth.ts": "01667af44fce383f3763c8bb73497dafc690381592ddcf383d46aaafe90fe0d8",

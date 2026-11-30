@@ -1,28 +1,28 @@
 {
-  "checkedAt": "2026-11-28T00:54:24.939Z",
+  "checkedAt": "2026-11-30T04:54:26.566Z",
   "url": "https://eigo-taxi-test.web.app",
   "release": {
     "environment": "mighty-test",
     "projectId": "eigo-taxi-app",
     "siteId": "eigo-taxi-test",
-    "builtAt": "2026-11-28T00:52:54.899Z",
-    "baseCommit": "f0a0da0fb39815090cdeda2972b295d4da0b766d",
-    "sourceDigest": "632e9bfe71922f1014f89e0ab0c0244dc4f5d105ed8ebc2e4c15e3e6c31140ee"
+    "builtAt": "2026-11-30T04:52:49.720Z",
+    "baseCommit": "23e9a60f354c32f8705733cf21554160a045143b",
+    "sourceDigest": "ad7fc6979e1e752fdbfef605fa7363d6189b81e6180dba1a83a3e99628633470"
   },
   "results": [
     {
-      "path": "/assets/index-M521UVcn.css",
+      "path": "/assets/index-Ccb-1hy2.js",
       "status": 200,
-      "sha256": "e2c969ac20eed0a6be60846c9f867fc90d3912b51da3dfbb47ad08ea7474aa42",
-      "expectedSha256": "e2c969ac20eed0a6be60846c9f867fc90d3912b51da3dfbb47ad08ea7474aa42",
+      "sha256": "de803657b36aa03f7c71559920b21a195df1ed416aea751d8b864d776f8242c1",
+      "expectedSha256": "de803657b36aa03f7c71559920b21a195df1ed416aea751d8b864d776f8242c1",
       "match": true,
       "cacheControl": "public, max-age=31536000, immutable"
     },
     {
-      "path": "/assets/index-s9ZRqGsu.js",
+      "path": "/assets/index-DnJaXRNF.css",
       "status": 200,
-      "sha256": "71c34aa3777fd994182e9ba7ffd5d4db6979b5c21f01e3d25c3b800edcaa606c",
-      "expectedSha256": "71c34aa3777fd994182e9ba7ffd5d4db6979b5c21f01e3d25c3b800edcaa606c",
+      "sha256": "7e8c8d3d6a651794ba5bba39466595430b86761c75647a12224ccb7a363238af",
+      "expectedSha256": "7e8c8d3d6a651794ba5bba39466595430b86761c75647a12224ccb7a363238af",
       "match": true,
       "cacheControl": "public, max-age=31536000, immutable"
     },
@@ -37,24 +37,24 @@
     {
       "path": "/index.html",
       "status": 200,
-      "sha256": "f2d778728d15c62c689267d1957a69ab732e28383bd1c6c81487476c44541e33",
-      "expectedSha256": "f2d778728d15c62c689267d1957a69ab732e28383bd1c6c81487476c44541e33",
+      "sha256": "b7fc74333737b0b6e8d66b18e68f6fd49e8c2dab1f6cde5f30e5150acd4a67c3",
+      "expectedSha256": "b7fc74333737b0b6e8d66b18e68f6fd49e8c2dab1f6cde5f30e5150acd4a67c3",
       "match": true,
       "cacheControl": "no-cache, max-age=0, must-revalidate"
     },
     {
       "path": "/release.json",
       "status": 200,
-      "sha256": "3fcd3c6794b7ea637877a32abfbef88e3ec06b9e6929c443b5a2e7c477c1e8ee",
-      "expectedSha256": "3fcd3c6794b7ea637877a32abfbef88e3ec06b9e6929c443b5a2e7c477c1e8ee",
+      "sha256": "73d2060e85648bbe4df4d8fe1e13fd9c9fcc0e0f5b739f1826e4840de5e36541",
+      "expectedSha256": "73d2060e85648bbe4df4d8fe1e13fd9c9fcc0e0f5b739f1826e4840de5e36541",
       "match": true,
       "cacheControl": "no-cache, max-age=0, must-revalidate"
     },
     {
       "path": "/",
       "status": 200,
-      "sha256": "f2d778728d15c62c689267d1957a69ab732e28383bd1c6c81487476c44541e33",
-      "expectedSha256": "f2d778728d15c62c689267d1957a69ab732e28383bd1c6c81487476c44541e33",
+      "sha256": "b7fc74333737b0b6e8d66b18e68f6fd49e8c2dab1f6cde5f30e5150acd4a67c3",
+      "expectedSha256": "b7fc74333737b0b6e8d66b18e68f6fd49e8c2dab1f6cde5f30e5150acd4a67c3",
       "match": true,
       "cacheControl": "no-cache, max-age=0, must-revalidate"
     }
