@@ -9,4 +9,6 @@ test('localRequestAllowed rejects userinfo spoofing, scheme downgrade/upgrade, a
   assert.equal(localRequestAllowed('http://[::1]:4190/', origin), false);
   assert.equal(localRequestAllowed('http://localhost:4190/', origin), false);
   assert.equal(localRequestAllowed('http://127.0.0.1:4190/assets/main.js', origin), true);
+  assert.equal(localRequestAllowed('http://127.0.0.1:9999/assets/main.js', origin), false);
+  assert.equal(localRequestAllowed('not-a-valid-url', origin), false);
 });
