@@ -1,24 +1,43 @@
 name: Document and trace integrity
+
 on:
   pull_request:
   workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: document-integrity-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   integrity:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: npm run test:traceability
-      - run: npm run docs:check:strict
-      - uses: actions/upload-artifact@v4
+      - name: Run traceability negative tests
+        run: npm run test:traceability
+      - name: Run strict traceability checks
+        run: npm run docs:check:strict
+      - name: Run CI workflow contract tests
+        run: node --test tests/ci-workflow-contract.test.mjs
+      - name: Upload trace check reports
+        uses: actions/upload-artifact@v4
         if: always()
         with:
           name: trace-check-report
-          path: docs/traceability/reports/
+          path: |
+            docs/traceability/reports/latest.json
+            docs/traceability/reports/checker-tests.json
+          retention-days: 14
+          if-no-files-found: warn
