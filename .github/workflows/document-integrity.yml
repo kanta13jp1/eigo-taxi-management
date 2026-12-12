@@ -17,8 +17,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
+      - name: Clear persisted git auth header
+        # Avoid checkout persist-credentials: false because the repository contains
+        # an orphan gitlink (outputs/daily-20261121/stage) not listed in .gitmodules.
+        run: git config --local --unset-all 'http.https://github.com/.extraheader' || true
       - uses: actions/setup-node@v4
         with:
           node-version: 24

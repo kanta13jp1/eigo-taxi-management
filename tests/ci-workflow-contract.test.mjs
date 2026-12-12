@@ -60,7 +60,8 @@ test('document-integrity.yml enforces minimal permissions, PR concurrency, timeo
     /^concurrency:\n[\s\S]*?cancel-in-progress:\s*\$\{\{\s*github\.event_name == 'pull_request'\s*\}\}/m
   );
   assert.match(yml, /^\s+timeout-minutes:\s*(?:1[0-5]|[1-9])\s*$/m);
-  assert.match(yml, /uses:\s*actions\/checkout@v4[\s\S]*?persist-credentials:\s*false/);
+  assert.doesNotMatch(yml, /^\s+persist-credentials:\s*false\s*$/m);
+  assert.match(yml, /git config --local --unset-all 'http\.https:\/\/github\.com\/\.extraheader'/);
   assert.match(yml, /npm run test:traceability/);
   assert.match(yml, /npm run docs:check:strict/);
   assert.match(yml, /node --test tests\/ci-workflow-contract\.test\.mjs/);
@@ -124,7 +125,7 @@ test('deploy.yml isolates pages/id-token write permissions and configure-pages@v
   assert.match(deployJob, /uses:\s*actions\/deploy-pages@v4/);
 });
 
-test('deploy.yml preserves pages concurrency, workflow_dispatch, timeouts, and persist-credentials: false', () => {
+test('deploy.yml preserves pages concurrency, workflow_dispatch, timeouts, and git auth header cleanup', () => {
   const yml = readRepoFile('.github/workflows/deploy.yml');
   assert.match(yml, /^  workflow_dispatch:\s*$/m);
   assert.match(
@@ -136,7 +137,8 @@ test('deploy.yml preserves pages concurrency, workflow_dispatch, timeouts, and p
   const deployJob = getSection(yml, /^  deploy:\n/m, null);
   assert.match(buildJob, /^\s+timeout-minutes:\s*(?:1[0-5]|[1-9])\s*$/m);
   assert.match(deployJob, /^\s+timeout-minutes:\s*(?:1[0-5]|[1-9])\s*$/m);
-  assert.match(buildJob, /uses:\s*actions\/checkout@v4[\s\S]*?persist-credentials:\s*false/);
+  assert.doesNotMatch(buildJob, /^\s+persist-credentials:\s*false\s*$/m);
+  assert.match(buildJob, /git config --local --unset-all 'http\.https:\/\/github\.com\/\.extraheader'/);
 });
 
 test('deploy.yml push.paths covers all frontend build inputs and excludes non-app files', () => {
