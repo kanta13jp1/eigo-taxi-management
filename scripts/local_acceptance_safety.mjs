@@ -20,8 +20,12 @@ export async function reserveOutput(out) {
 }
 
 export function localRequestAllowed(url, origin) {
-  try { const parsed = new URL(url); return parsed.origin === origin && parsed.hostname === '127.0.0.1'; }
-  catch { return false; }
+  try {
+    const parsed = new URL(url);
+    return !parsed.username && !parsed.password && parsed.origin === origin && parsed.hostname === '127.0.0.1';
+  } catch {
+    return false;
+  }
 }
 
 export function tokyoDate(date = new Date()) {
